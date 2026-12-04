@@ -20,15 +20,15 @@ sha256sum -c SHA256SUMS --ignore-missing      # Linux / macOS (shasum -a 256 -c 
 Get-FileHash .\app-universal-release.apk -Algorithm SHA256
 ```
 
-SHA-256 файлов v1.1.8:
+SHA-256 файлов v1.1.11:
 
 | Файл | Для чего | SHA-256 |
 |---|---|---|
-| `app-arm64-v8a-release.apk` | большинство современных телефонов | `f54e6d1c1aea95d0da52c692be5ef2c69b1a0d02513990c3bcde80d24c462db6` |
-| `app-armeabi-v7a-release.apk` | старые 32-битные телефоны | `e2bfd5f0e8967df98b59fa924eec683131aff72bc6a8c847016afeaeea7e7e2b` |
-| `app-x86_64-release.apk` | эмуляторы, Chromebook | `7a479307f192b7c5b8f96a5777f6080eb95644e4213f25fa56a559443839d5d6` |
-| `app-x86-release.apk` | эмуляторы | `7d4f8a37bbb37be7a7b3485d8a5f2a3c41ce2f6d6f1f58a44f4a32895a3aa882` |
-| `app-universal-release.apk` | подходит всем (больше по размеру) | `10e5280f0d92b9c65404d177760f3ea8a6f82e5a0de921120d936fd95c23b365` |
+| `app-arm64-v8a-release.apk` | большинство современных телефонов | `7b66156181f8c1244a31869b9e4d3b31974f00dd49c4f4b02a74ed0c8a9fd7e0` |
+| `app-armeabi-v7a-release.apk` | старые 32-битные телефоны | `48789782e63008244e4b8b3da3dae14e8bb3b840e219cee58ae91243201f8c2c` |
+| `app-x86_64-release.apk` | эмуляторы, Chromebook | `6a054d7ceb149fd69d6731a07bc5ca91db128a2feb561565997868d7ceaea85f` |
+| `app-x86-release.apk` | эмуляторы | `ea71f8a277586845ed6efc93f7ba32c7e7668bf7c24431e134f2f36de7cb1c23` |
+| `app-universal-release.apk` | подходит всем (больше по размеру) | `b6e5c5ce831f3ba79c52758588f6da7929d0a1e726e102a63c125ed1ddb202be` |
 
 Те же файлы лежат на нашем сайте — суммы должны совпадать.
 
@@ -59,7 +59,9 @@ apksigner verify --print-certs app-universal-release.apk
 | `POST_NOTIFICATIONS` | уведомление о статусе подключения |
 | `REQUEST_INSTALL_PACKAGES` | установка обновления приложения по кнопке «Обновить» (файл проверяется по SHA-256) |
 
-Приложение **не** запрашивает доступ к контактам, SMS, микрофону, камере, геолокации, файлам и списку установленных приложений. Резервное копирование Android отключено (`allowBackup=false`).
+Приложение **не** запрашивает доступ к контактам, SMS, микрофону, камере, геолокации и файлам.
+
+С версии 1.1.11 приложение видит список приложений, у которых есть значок на рабочем столе (запрос `<queries>` с `MAIN/LAUNCHER`, без `QUERY_ALL_PACKAGES`). Он нужен только для экрана «Приложения через VPN» (выбор, какие приложения идут через VPN, а какие напрямую) и игрового режима. Список не отправляется на сервер и хранится только на телефоне. Установочный файл, выбранный при добавлении приложения, читается один раз (название и иконка) и не сохраняется. Резервное копирование Android отключено (`allowBackup=false`).
 
 ## Что нового
 См. [Releases](../../releases).
