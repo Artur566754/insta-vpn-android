@@ -20,15 +20,15 @@ sha256sum -c SHA256SUMS --ignore-missing      # Linux / macOS (shasum -a 256 -c 
 Get-FileHash .\app-universal-release.apk -Algorithm SHA256
 ```
 
-SHA-256 файлов v1.1.11:
+SHA-256 файлов v1.1.12:
 
 | Файл | Для чего | SHA-256 |
 |---|---|---|
-| `app-arm64-v8a-release.apk` | большинство современных телефонов | `7b66156181f8c1244a31869b9e4d3b31974f00dd49c4f4b02a74ed0c8a9fd7e0` |
-| `app-armeabi-v7a-release.apk` | старые 32-битные телефоны | `48789782e63008244e4b8b3da3dae14e8bb3b840e219cee58ae91243201f8c2c` |
-| `app-x86_64-release.apk` | эмуляторы, Chromebook | `6a054d7ceb149fd69d6731a07bc5ca91db128a2feb561565997868d7ceaea85f` |
-| `app-x86-release.apk` | эмуляторы | `ea71f8a277586845ed6efc93f7ba32c7e7668bf7c24431e134f2f36de7cb1c23` |
-| `app-universal-release.apk` | подходит всем (больше по размеру) | `b6e5c5ce831f3ba79c52758588f6da7929d0a1e726e102a63c125ed1ddb202be` |
+| `app-arm64-v8a-release.apk` | большинство современных телефонов | `346d2582343a34782ec092fa90f24b22f59e32716a10702f36eb3d2fc375bf6c` |
+| `app-armeabi-v7a-release.apk` | старые 32-битные телефоны | `fae70fdf30eb3d7dda7851bda13505c99d3ca9dd227485d5f53f3b238d731fc2` |
+| `app-x86_64-release.apk` | эмуляторы, Chromebook | `7ebeb01d1e32216fbe6d3d171823577c88a4ce4dd0dad65a266776ec309e2017` |
+| `app-x86-release.apk` | эмуляторы | `13e8db1ff931ad0ef7f977f5ab3c1e9c72e4a5d213fc72e2bb53313cce5ff468` |
+| `app-universal-release.apk` | подходит всем (больше по размеру) | `10e64724c9cad99f258b47f9c628f2668ec72637ef7ec70b3812d65e983a15d4` |
 
 Те же файлы лежат на нашем сайте — суммы должны совпадать.
 
